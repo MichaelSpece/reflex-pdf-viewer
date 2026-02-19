@@ -49,6 +49,24 @@ config = rx.Config(
 )
 ```
 
+
+## 🧪 Demo App
+
+A demo Reflex app is included in `pdf_viewer_demo/` so you can quickly try the component locally.
+
+Run the setup + demo script from the repository root:
+
+```bash
+./scripts/run_demo.sh
+```
+
+The script will:
+
+1. Create a `.venv-demo` virtual environment (if needed)
+2. Install this package in editable mode
+3. Install demo dependencies
+4. Start the Reflex app
+
 ## 📝 Changelog
 
 ### v0.0.1 (2025-12-09)
