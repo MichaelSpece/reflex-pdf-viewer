@@ -46,7 +46,7 @@ def index() -> rx.Component:
                     Page.create(
                         page_number=State.current_page,
                     ),
-                    file="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",  # Pass your pdf here
+                    file="https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",  # CORS-enabled sample PDF
                     on_load_success=State.load_success,
                 ),
                 page_control(),
