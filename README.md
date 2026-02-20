@@ -57,7 +57,7 @@ A demo Reflex app is included in `pdf_viewer_demo/` so you can quickly try the c
 Run the setup + demo script from the repository root:
 
 ```bash
-./scripts/run_demo.sh
+python scripts/run_demo.py
 ```
 
 The script will:
