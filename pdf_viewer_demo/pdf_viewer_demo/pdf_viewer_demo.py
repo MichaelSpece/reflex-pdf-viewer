@@ -5,10 +5,16 @@ from reflex_pdf_viewer import Document, Page
 class State(rx.State):
     n_pages: int = 1
     current_page: int = 1
+    default_pdf_url: str = (
+        "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf"
+    )
+
+    @rx.var
+    def pdf_url(self) -> str:
+        return self.router.page.params.get("url", self.default_pdf_url)
 
     @rx.event
     def load_success(self, info: dict):
-        print(info)
         self.n_pages = info.get("numPages", 1)
         self.current_page = 1
 
@@ -40,13 +46,14 @@ def index() -> rx.Component:
         rx.color_mode.button(position="top-right"),
         rx.vstack(
             rx.heading("Pdf preview", size="9"),
+            rx.text(State.pdf_url, font_size="2", color_scheme="gray"),
             rx.vstack(
                 page_control(),
                 Document.create(
                     Page.create(
                         page_number=State.current_page,
                     ),
-                    file="https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",  # CORS-enabled sample PDF
+                    file=State.pdf_url,
                     on_load_success=State.load_success,
                 ),
                 page_control(),
